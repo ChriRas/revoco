@@ -4,6 +4,44 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] — 2026-12-13
+
+Security release. No functional changes and no configuration changes — this release refreshes
+the dependency tree on top of 1.2.2 and closes all 27 advisories `composer audit` reported
+against it. Upgrading requires no operator action beyond pulling the new image.
+
+### Security
+
+- **Filament 5.12.0 → 5.12.6** (all packages) — mounted-action authorization bypass
+  (actions, schemas, tables), RichEditor input allowing JavaScript execution and RichEditor
+  attachment authorization bypass (forms), login input disclosing registered e-mail
+  addresses and queued e-mail verification of foreign addresses (filament), hidden pivot
+  attributes exposed in relationship UI state, formula-injection bypass in exports, CSS
+  injection via color palette shades (support), resource exhaustion in notification payloads.
+- **laravel/framework 13.44.1 → 13.46.0** (10 advisories, medium) — operator injection in
+  two-argument `whereRelation()` / `wherePivot()`, unvalidated `X-Forwarded-Prefix` from
+  trusted proxies (URL and HTML injection), open-redirect bypass in
+  `RedirectResponse::enforceSameOrigin()`, IP spoofing, memory exhaustion in validation
+  message formatting, and three `distinct` validation rule bypass / DoS issues.
+- **nesbot/carbon 3.15.1 → 3.15.2** — quadratic time in `isoFormat()` /
+  `translatedFormat()` (CVE-2026-141398) and `CarbonInterval::fromString()`
+  (CVE-2026-140253), both medium.
+- **guzzlehttp/guzzle 8.6.0 → 8.7.0** — response header lines misread as separate headers,
+  proxy credentials disclosed to tunneled origins (both low).
+
+### Changed
+
+- The published Filament panel assets under `public/js/filament/` and
+  `public/css/filament/` are rebuilt to match 5.12.6.
+- Livewire 4.4.12, spatie/laravel-settings 3.10.3, league/csv 9.31.1, Symfony components
+  8.1 → 8.2.1; all within the existing constraints.
+- Dev toolchain: Larastan 3.16.0, PHPStan 2.4.0.
+
+### Notes
+
+- Quality gate green: Pint, PHPStan level max, 587 Pest tests (2378 assertions);
+  `composer audit` and `npm audit` report no vulnerabilities.
+
 ## [1.2.2] — 2026-11-26
 
 Maintenance and security release. No functional changes and no configuration changes — this
@@ -404,6 +442,7 @@ operator notification are sent. Neutral by default, configurable per `.env`.
 - Operator deployment specifics (real domains, reverse proxy, secrets, brand assets)
   live in a separate private infrastructure repository, never in this public repo.
 
+[1.2.3]: https://github.com/ChriRas/revoco/releases/tag/v1.2.3
 [1.2.2]: https://github.com/ChriRas/revoco/releases/tag/v1.2.2
 [1.2.0]: https://github.com/ChriRas/revoco/releases/tag/v1.2.0
 [1.1.0]: https://github.com/ChriRas/revoco/releases/tag/v1.1.0
