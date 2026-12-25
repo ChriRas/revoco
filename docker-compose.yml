@@ -157,7 +157,7 @@ services:
     restart: unless-stopped
 
   ntfy:
-    image: binwiederhier/ntfy:latest
+    image: binwiederhier/ntfy:v2.39.0
     profiles: ["ntfy"]
     command: serve
     environment:
