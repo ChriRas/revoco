@@ -4,6 +4,57 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.4] — 2026-12-25
+
+Security release. No functional changes and no configuration changes — this release refreshes
+the dependency tree on top of 1.2.3 and closes all 37 advisories `composer audit` reported
+against it. Upgrading requires no operator action beyond pulling the new image.
+
+### Security
+
+- **symfony/http-foundation 8.2.1 → 8.2.2** (8 advisories) — crafted multipart requests
+  creating uploaded files that point to any server file (CVE-2026-149603, high), signed URIs
+  altered through ambiguous parameter names (CVE-2026-149628, high), PostgreSQL session
+  handler dropping TLS options (CVE-2026-151726, high), clients choosing their IP through
+  trusted forwarded headers (CVE-2026-149622, CVE-2026-149602), and three more.
+- **symfony/mime 8.2.1 → 8.2.2** (5 advisories) — resource exhaustion through crafted e-mail
+  headers and display names (CVE-2026-149604, CVE-2026-149605, CVE-2026-149606, all high),
+  mail sent to another domain for addresses with angle brackets (CVE-2026-149607), DKIM
+  signature gap (CVE-2026-149608).
+- **symfony/mailer 8.2.1 → 8.2.2** — SMTP command injection through bare line feeds
+  (CVE-2026-149610, medium), blind copies revealed in S/MIME messages (CVE-2026-151733, low).
+- **symfony/http-kernel 8.2.1 → 8.2.2** (8 advisories) — mostly `HttpCache` and `#[Cache]`
+  issues, one of them high (CVE-2026-149617).
+- **symfony/html-sanitizer 8.2.1 → 8.2.2** (5 advisories) — memory exhaustion on PHP 8.4 and
+  higher (CVE-2026-151736, high) and four sanitizer bypasses (low).
+- **symfony/routing** and **symfony/error-handler 8.2.1 → 8.2.2** — three routing advisories
+  (CVE-2026-149619, CVE-2026-149620, CVE-2026-149621) and repeated exception logging
+  (CVE-2026-149630).
+- **guzzlehttp/guzzle 8.7.0 → 8.8.1** — `Proxy` request header used as the HTTP proxy on CLI
+  application servers (high).
+- **kirschbaum-development/eloquent-power-joins 4.3.6 → 4.4.1** — SQL injection through
+  operator, aggregation and sort column arguments (high).
+- **openspout/openspout 4.33.0 → 4.33.1** — memory exhaustion from crafted spreadsheet files
+  (high).
+- **league/commonmark 2.10.12 → 2.11.5** — memory exhaustion from crafted Markdown (medium).
+- **nette/php-generator 4.2.4 → 4.2.5** — untrusted input printed as code (medium).
+- **vite 8.4.6** (development only, not part of the image) — remote code execution through a
+  network-exposed dev server (CVE-2026-140097, critical).
+
+### Changed
+
+- laravel/framework 13.49.0, Filament 5.12.7 (published panel assets rebuilt to match),
+  Livewire 4.4.13, Carbon 3.16.1, spatie/laravel-settings 3.10.6; all within the existing
+  constraints.
+- The optional `ntfy` Compose profile is pinned to `v2.39.0` instead of `latest`.
+- Build and dev toolchain: Node 24 → 26 LTS, Pint 1.33.0, PHPStan 2.4.1, Collision 8.10.0.
+- Dependabot now also watches the Docker base images and Compose images.
+
+### Notes
+
+- Quality gate green: Pint, PHPStan level max, 587 Pest tests (2378 assertions);
+  `composer audit` and `npm audit` report no vulnerabilities.
+
 ## [1.2.3] — 2026-12-13
 
 Security release. No functional changes and no configuration changes — this release refreshes
@@ -442,6 +493,7 @@ operator notification are sent. Neutral by default, configurable per `.env`.
 - Operator deployment specifics (real domains, reverse proxy, secrets, brand assets)
   live in a separate private infrastructure repository, never in this public repo.
 
+[1.2.4]: https://github.com/ChriRas/revoco/releases/tag/v1.2.4
 [1.2.3]: https://github.com/ChriRas/revoco/releases/tag/v1.2.3
 [1.2.2]: https://github.com/ChriRas/revoco/releases/tag/v1.2.2
 [1.2.0]: https://github.com/ChriRas/revoco/releases/tag/v1.2.0
