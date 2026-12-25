@@ -7,7 +7,7 @@
 # so only the missing extensions are compiled here.
 # php:8.5-fpm-alpine tracks the current Alpine release (3.24.x as of 2026-06).
 # ---------------------------------------------------------------------------
-FROM php:8.5-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 RUN apk add --no-cache \
         icu-libs \
