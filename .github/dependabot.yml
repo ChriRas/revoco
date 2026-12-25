@@ -34,3 +34,7 @@ updates:
     ignore:
       # Built locally, not published to any registry.
       - dependency-name: "revoco-app"
+      # Stay on the nginx stable branch: odd minors are mainline. Move to the next
+      # stable minor by hand.
+      - dependency-name: "nginx"
+        update-types: ["version-update:semver-minor"]

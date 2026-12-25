@@ -19,7 +19,7 @@
 ## Container & Dev Environment
 
 - **Base images:** Alpine + current stable/LTS, verified live (never Debian oldstable):
-  `php:8.5-fpm-alpine`, `nginx:1.30-alpine`, `node:24-alpine`.
+  `php:8.5-fpm-alpine`, `nginx:1.30-alpine`, `node:26-alpine`.
 - **Runtime:** php-fpm + nginx (two containers) — not FrankenPHP/Sail; no dev/prod drift.
 - **Multi-stage Dockerfile** (`base → with-composer → dev`; `build`/`assets → prod`): the
   prod image is Composer-, dev-dependency- and test-free.

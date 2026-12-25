@@ -9,7 +9,7 @@ Multi-stage build: `base → with-composer → dev` (toolchain) and `build`/`ass
 - `base` — PHP 8.5-fpm-alpine + extensions (bcmath, intl, pcntl, zip, pdo_sqlite).
 - `dev` — adds Composer + git/unzip; app code is bind-mounted at runtime.
 - `build` — Composer `--no-dev --optimize-autoloader` install.
-- `assets` — Node 24-alpine; builds Vite front-end assets.
+- `assets` — Node 26-alpine; builds Vite front-end assets.
 - `prod` — FROM base; copies app + no-dev vendor + baked assets; no Composer/Node/tests.
   - Built assets are baked into `public/_build_src` (staging dir) to avoid being overridden by the `app_public` volume mount at `public/build`.
   - Includes `entrypoint.sh` (full bootstrap for `app`) and `entrypoint-worker.sh` (minimal, for `queue`/`scheduler`).
