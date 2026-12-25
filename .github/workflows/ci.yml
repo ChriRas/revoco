@@ -73,7 +73,7 @@ jobs:
           docker run --rm \
             -v ${{ github.workspace }}:/var/www/html \
             -w /var/www/html \
-            node:24-alpine \
+            node:26-alpine \
             sh -c "npm ci && npm run build"
 
       # Run the full quality gate via Task (Pint --test, PHPStan max, Pest).

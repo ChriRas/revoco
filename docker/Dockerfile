@@ -62,9 +62,9 @@ RUN composer install \
         --prefer-dist
 
 # ---------------------------------------------------------------------------
-# assets — build front-end assets with Vite on Node 24 (Active LTS).
+# assets — build front-end assets with Vite on Node 26 (Active LTS).
 # ---------------------------------------------------------------------------
-FROM node:24-alpine AS assets
+FROM node:26-alpine AS assets
 
 WORKDIR /app
 COPY package.json package-lock.json* ./

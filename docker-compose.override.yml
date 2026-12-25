@@ -72,7 +72,7 @@ services:
     <<: *dev-worker
 
   node:
-    image: node:24-alpine
+    image: node:26-alpine
     profiles: ["tools"]
     working_dir: /var/www/html
     volumes:
