@@ -293,7 +293,7 @@ GitHub Actions are configured in [`.github/workflows/`](.github/workflows/):
 - **`ci.yml`** — runs `composer audit` (security) + `Pint --test` + PHPStan (max)
   + Pest on every PR and push to `main`.
 - **`release.yml`** — on a `v*` SemVer tag: builds the prod image, runs the
-  smoke test, and pushes to `ghcr.io/chriras/revoco` (SemVer + `latest`). A fork
+  smoke test, and pushes to `ghcr.io/chriras/revoco` (SemVer, plus `latest` for final releases). A fork
   publishes under its own lowercased owner.
   The build bakes the tag's version into the image (`REVOCO_VERSION`), which the
   panel shows at the foot of the sidebar; a build without the tag reports `dev`. The

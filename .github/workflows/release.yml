@@ -41,8 +41,14 @@ jobs:
           RAW_TAG="${GITHUB_REF_NAME}"          # e.g. v1.2.3
           SEMVER="${RAW_TAG#v}"                 # e.g. 1.2.3
           echo "semver=$SEMVER" >> "$GITHUB_OUTPUT"
-          echo "image_tag=${IMAGE_NAME}:${SEMVER}" >> "$GITHUB_OUTPUT"
-          echo "image_tag_latest=${IMAGE_NAME}:latest" >> "$GITHUB_OUTPUT"
+          # Pre-releases (SemVer with a hyphen, e.g. 1.2.3-rc.1) must not move `latest`:
+          # it is the default of REVOCO_IMAGE_TAG in docker-compose.yml.
+          {
+            echo "image_tags<<EOF"
+            echo "${IMAGE_NAME}:${SEMVER}"
+            [[ "$SEMVER" == *-* ]] || echo "${IMAGE_NAME}:latest"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       # Build the prod image locally first (--load) so we can smoke-test before
       # pushing. Tag it with the exact name the smoke compose resolves below
@@ -104,7 +110,7 @@ jobs:
 
           docker compose -f docker-compose.yml -p revoco-smoke down -v
 
-      # Push to ghcr.io with SemVer + latest tags.
+      # Push to ghcr.io with the SemVer tag, plus latest for final releases.
       - name: Push prod image to ghcr.io
         uses: docker/build-push-action@v7
         with:
@@ -112,9 +118,7 @@ jobs:
           file: docker/Dockerfile
           target: prod
           push: true
-          tags: |
-            ${{ steps.meta.outputs.image_tag }}
-            ${{ steps.meta.outputs.image_tag_latest }}
+          tags: ${{ steps.meta.outputs.image_tags }}
           build-args: REVOCO_VERSION=${{ steps.meta.outputs.semver }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

@@ -51,7 +51,7 @@ Locally: `task smoke` builds the prod image, boots the generic stack with a thro
 
 ### CI platform: GitHub Actions + ghcr.io (decided slice-006)
 - **`.github/workflows/ci.yml`** — test gate on PR + push to `main`: Pint `--test` · PHPStan max · Pest.
-- **`.github/workflows/release.yml`** — on `v*` SemVer tag: build prod image → smoke → push to `ghcr.io/<owner>/revoco` (SemVer + `latest`). Uses `docker/build-push-action` v7 + buildx GHA cache.
+- **`.github/workflows/release.yml`** — on `v*` SemVer tag: build prod image → smoke → push to `ghcr.io/<owner>/revoco` (SemVer, plus `latest` for final releases). Uses `docker/build-push-action` v7 + buildx GHA cache.
 - Actions versions (verified 2026-06): `actions/checkout@v6`, `docker/setup-buildx-action@v4`, `docker/build-push-action@v7`, `docker/login-action@v4`.
 - Registry owner derived dynamically via `${{ github.repository_owner }}` — no hardcoding.
 
