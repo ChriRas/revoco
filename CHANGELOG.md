@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.4] — 2026-12-25
+## [1.2.4] — 2026-12-27
 
 Security release. No functional changes and no configuration changes — this release refreshes
 the dependency tree on top of 1.2.3 and closes all 37 advisories `composer audit` reported
@@ -49,6 +49,8 @@ against it. Upgrading requires no operator action beyond pulling the new image.
 - The optional `ntfy` Compose profile is pinned to `v2.39.0` instead of `latest`.
 - Build and dev toolchain: Node 24 → 26 LTS, Pint 1.33.0, PHPStan 2.4.1, Collision 8.10.0.
 - Dependabot now also watches the Docker base images and Compose images.
+- The release workflow moves the `latest` image tag only for final releases, no longer for
+  release candidates.
 
 ### Notes
 
