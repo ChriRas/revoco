@@ -4,10 +4,10 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.4] — 2026-12-25
+## [1.2.4] — 2026-12-27
 
 Security release. No functional changes and no configuration changes — this release refreshes
-the dependency tree on top of 1.2.3 and closes all 37 advisories `composer audit` reported
+the dependency tree on top of 1.2.3 and closes all 39 advisories `composer audit` reported
 against it. Upgrading requires no operator action beyond pulling the new image.
 
 ### Security
@@ -36,6 +36,8 @@ against it. Upgrading requires no operator action beyond pulling the new image.
   operator, aggregation and sort column arguments (high).
 - **openspout/openspout 4.33.0 → 4.33.1** — memory exhaustion from crafted spreadsheet files
   (high).
+- **nesbot/carbon 3.15.2 → 3.17.0** — quadratic time in `translateTimeString()` (medium) and
+  `CarbonInterval::createFromFormat()` (low).
 - **league/commonmark 2.10.12 → 2.11.5** — memory exhaustion from crafted Markdown (medium).
 - **nette/php-generator 4.2.4 → 4.2.5** — untrusted input printed as code (medium).
 - **vite 8.4.6** (development only, not part of the image) — remote code execution through a
@@ -44,11 +46,12 @@ against it. Upgrading requires no operator action beyond pulling the new image.
 ### Changed
 
 - laravel/framework 13.49.0, Filament 5.12.7 (published panel assets rebuilt to match),
-  Livewire 4.4.13, Carbon 3.16.1, spatie/laravel-settings 3.10.6; all within the existing
-  constraints.
+  Livewire 4.4.13, spatie/laravel-settings 3.10.6; all within the existing constraints.
 - The optional `ntfy` Compose profile is pinned to `v2.39.0` instead of `latest`.
 - Build and dev toolchain: Node 24 → 26 LTS, Pint 1.33.0, PHPStan 2.4.1, Collision 8.10.0.
 - Dependabot now also watches the Docker base images and Compose images.
+- The release workflow moves the `latest` image tag only for final releases, no longer for
+  release candidates.
 
 ### Notes
 
